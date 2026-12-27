@@ -1,13 +1,24 @@
 name: Rebuild site
 
-# Run by hand from the Actions tab: refetches the BLS CPI and BEA PCE series
-# (FRED mirror), rebuilds index.html from data/ and src/briefing.json, and
-# commits the result to main so GitHub Pages republishes the app.
+# Keeps the iPhone app current without anyone pushing a button.
+# Runs twice a day during the BLS CPI window (10th-15th) and the BEA PCE
+# window (23rd-31st), about 45 minutes and 6 hours after the 8:30 am ET
+# release. It refetches the official series (FRED mirror), rebuilds
+# index.html, and commits only when the data actually changed, so most
+# runs end with "Nothing changed". It can also be run by hand from the
+# Actions tab. The written briefing (src/briefing.json) is not touched here;
+# the app labels it when it lags the numbers.
 on:
+  schedule:
+    - cron: '17 14,20 10-15,23-31 * *'
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: rebuild-site
+  cancel-in-progress: false
 
 jobs:
   rebuild:
@@ -17,16 +28,22 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Fetch series and rebuild the app
+      - name: Fetch series
+        run: python3 -I src/pipeline.py raw data --fetch
+      - name: Rebuild the app if the data changed
         run: |
-          python3 -I src/pipeline.py raw data --fetch
+          if git diff --quiet -- data && [ "${{ github.event_name }}" = "schedule" ]; then
+            echo "No new data"; echo "SKIP=1" >> "$GITHUB_ENV"; exit 0
+          fi
           python3 -I src/build_app.py data src/app_template.html src/briefing.json /tmp/frag.html
           python3 -I src/make_site.py /tmp/frag.html index.html
       - name: Commit to main
+        if: env.SKIP != '1'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data index.html version.json
           git diff --cached --quiet && echo "Nothing changed" && exit 0
           git commit -m "Rebuild site from latest BLS/BEA data"
-          git push
+          git pull --rebase origin main
+          git push origin HEAD:main
