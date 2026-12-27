@@ -1,6 +1,4 @@
 report,reference_month,release_date,release_time_et,agency,url
-CPI,2026-10,2026-11-10,08:30,BLS,https://www.bls.gov/schedule/news_release/cpi.htm
-CPI,2026-11,2026-12-10,08:30,BLS,https://www.bls.gov/schedule/news_release/cpi.htm
 CPI,2026-12,2027-01-13,08:30,BLS,https://www.bls.gov/schedule/news_release/cpi.htm
 CPI,2027-01,2027-02-11,08:30,BLS,https://www.bls.gov/schedule/news_release/cpi.htm
 CPI,2027-02,2027-03-10,08:30,BLS,https://www.bls.gov/schedule/news_release/cpi.htm
@@ -11,6 +9,9 @@ CPI,2027-06,2027-07-14,08:30,BLS,https://www.bls.gov/schedule/news_release/cpi.h
 CPI,2027-07,2027-08-11,08:30,BLS,https://www.bls.gov/schedule/news_release/cpi.htm
 CPI,2027-08,2027-09-14,08:30,BLS,https://www.bls.gov/schedule/news_release/cpi.htm
 CPI,2027-09,2027-10-14,08:30,BLS,https://www.bls.gov/schedule/news_release/cpi.htm
-PCE,2026-09,2026-10-29,08:30,BEA,https://www.bea.gov/news/schedule
-PCE,2026-10,2026-11-25,08:30,BEA,https://www.bea.gov/news/schedule
-PCE,2026-11,2026-12-23,08:30,BEA,https://www.bea.gov/news/schedule
+CPI,2027-10,2027-11-10,08:30,BLS,https://www.bls.gov/schedule/news_release/cpi.htm
+CPI,2027-11,2027-12-10,08:30,BLS,https://www.bls.gov/schedule/news_release/cpi.htm
+PCE,2026-12,2027-01-28,08:30,BEA,https://www.bea.gov/news/schedule/next-year
+PCE,2027-01,2027-02-25,08:30,BEA,https://www.bea.gov/news/schedule/next-year
+PCE,2027-02,2027-03-31,08:30,BEA,https://www.bea.gov/news/schedule/next-year
+PCE,2027-03,2027-04-29,08:30,BEA,https://www.bea.gov/news/schedule/next-year
