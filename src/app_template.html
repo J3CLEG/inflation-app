@@ -368,9 +368,12 @@ function drawVs() {
 
 function drawBrief() {
   const b = D.briefing, host = document.getElementById('brief');
+  const lm = (k) => D.series.find((s) => s.key === k).latest_month;
+  const stale = b.cpi_month && (b.cpi_month !== lm('cpi') || b.pce_month !== lm('pce'));
   host.replaceChildren(
     el('h2', {}, 'This month · ' + b.as_of),
     el('h3', {}, b.headline),
+    ...(stale ? [el('p', { class: 'stale', style: 'font-size:13px;opacity:.75' }, 'The charts and numbers are updated through ' + mName(lm('cpi')) + ' CPI and ' + mName(lm('pce')) + ' PCE. This written briefing still covers ' + b.as_of + ' and refreshes when the next one is written.')] : []),
     ...b.paragraphs.map((p) => el('p', {}, p)),
     el('h2', { style: 'margin-top:14px' }, 'What to watch'),
     el('ul', { class: 'watch' }, ...b.watch.map((w) => el('li', {}, w))),
